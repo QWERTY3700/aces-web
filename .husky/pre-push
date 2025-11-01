@@ -1,0 +1,8 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+echo "🔍 Running type checks..."
+pnpm typecheck
+
+echo "🧪 Running tests..."
+pnpm test
