@@ -1,0 +1,36 @@
+{
+  "name": "@aces/monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ACES Platform Monorepo",
+  "scripts": {
+    "dev": "pnpm --filter @aces/frontend dev",
+    "dev:backend": "pnpm --filter @aces/backend start:dev",
+    "dev:worker": "pnpm --filter @aces/worker dev",
+    "build": "pnpm -r build",
+    "test": "pnpm test:backend && pnpm test:frontend && pnpm test:worker",
+    "test:backend": "pnpm --filter @aces/backend test && pnpm --filter @aces/backend test:integration",
+    "test:frontend": "pnpm --filter @aces/frontend test",
+    "test:worker": "pnpm --filter @aces/worker test",
+    "test:e2e": "pnpm --filter @aces/frontend test:e2e",
+    "test:coverage": "pnpm --filter @aces/backend test:cov && pnpm --filter @aces/frontend test:cov && pnpm --filter @aces/worker test:cov",
+    "test:sample-failure": "ENABLE_FAILURE_TEST=true pnpm --filter @aces/backend test -- --runTestsByPath src/app.controller.spec.ts",
+    "lint": "pnpm -r lint",
+    "lint:staged": "lint-staged",
+    "typecheck": "pnpm -r typecheck",
+    "prepare": "husky install",
+    "analyze": "pnpm --filter @aces/frontend analyze"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.4"
+}
