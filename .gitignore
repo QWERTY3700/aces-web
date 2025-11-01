@@ -12,6 +12,10 @@ lerna-debug.log*
 coverage/
 *.lcov
 .nyc_output
+test-results/
+playwright-report/
+playwright/.cache/
+.vitest/
 
 # Next.js
 .next/

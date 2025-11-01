@@ -20,6 +20,9 @@ export class User {
   @Column({ name: 'avatar_url', nullable: true })
   avatarUrl?: string;
 
+  @Column({ default: 'user' })
+  role: string;
+
   @Column({ name: 'is_active', default: true })
   isActive: boolean;
 

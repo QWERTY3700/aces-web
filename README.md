@@ -177,12 +177,30 @@ npm run migration:revert
 
 ### Testing
 
+We maintain comprehensive test coverage across all services with a target of 80% code coverage.
+
 ```bash
-# Run tests for each service
-cd apps/frontend && npm test
-cd apps/backend && npm test
-cd apps/worker && npm test
+# Run all tests (unit + integration)
+pnpm test
+
+# Run tests for specific services
+pnpm test:backend      # Backend unit & integration tests
+pnpm test:frontend     # Frontend component tests
+pnpm test:worker       # Worker unit tests
+pnpm test:e2e         # End-to-end tests with Playwright
+
+# Run tests with coverage reports
+pnpm test:coverage
+
+# Watch mode (useful during development)
+cd apps/backend && pnpm test:watch
+cd apps/frontend && pnpm test:watch
+
+# Demonstrate error output with sample failing test
+pnpm test:sample-failure
 ```
+
+**📖 See [docs/TESTING.md](./docs/TESTING.md) for detailed testing documentation.**
 
 ### Linting
 
