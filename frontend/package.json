@@ -1,0 +1,29 @@
+{
+  "name": "@monorepo/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "echo \"No tests configured yet\" && exit 0",
+    "shadcn": "node ./scripts/setup-shadcn.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "next": "^15.0.0-0",
+    "react": "^19.0.0-0",
+    "react-dom": "^19.0.0-0",
+    "tailwind-merge": "^2.5.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.5",
+    "@types/react": "^18.3.4",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.6.2"
+  }
+}
