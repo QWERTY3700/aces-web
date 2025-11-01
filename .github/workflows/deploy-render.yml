@@ -1,0 +1,64 @@
+name: Deploy Backend & Worker to Render
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/backend/**'
+      - 'apps/worker/**'
+      - '.github/workflows/deploy-render.yml'
+
+jobs:
+  deploy-backend:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Trigger Render Deploy (Backend)
+        run: |
+          curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_BACKEND }}"
+
+  deploy-worker:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    needs: deploy-backend
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Trigger Render Deploy (Worker)
+        run: |
+          curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_WORKER }}"
+
+  run-migrations:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    needs: deploy-backend
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          cd apps/backend
+          npm ci
+
+      - name: Run migrations
+        run: |
+          cd apps/backend
+          npm run migration:run
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
