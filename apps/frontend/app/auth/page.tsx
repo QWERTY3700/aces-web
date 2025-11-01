@@ -2,96 +2,97 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Button } from '../../components/Button';
-import { TextInput } from '../../components/TextInput';
+import { useAuth } from '@/lib/auth-context';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
 
 export default function AuthPage() {
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [success, setSuccess] = useState('');
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError('');
-    setSuccess('');
 
     if (!email || !password) {
       setError('Email and password are required');
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError('Please enter a valid email address');
-      return;
-    }
-
     setIsSubmitting(true);
-
-    setTimeout(() => {
+    try {
+      await login(email, password);
+    } catch (err) {
+      setError((err as Error).message || 'Unable to log in');
       setIsSubmitting(false);
-      setSuccess('You are now logged in!');
-    }, 500);
+    }
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-blue-50 via-white to-purple-100 p-8">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-        <h1 className="mb-2 text-center text-3xl font-bold text-gray-900">ACES Platform Login</h1>
-        <p className="mb-6 text-center text-gray-600">Access your admin dashboard and manage engagement campaigns.</p>
+    <main className={cn('flex min-h-screen flex-col items-center justify-center bg-muted p-8')}>
+      <div className="w-full max-w-md rounded-xl border bg-card p-8 shadow-sm">
+        <div className="text-center">
+          <h1 className="text-3xl font-semibold tracking-tight">Sign in to ACES Admin</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Use the administrator credentials provided to you to access the console.
+          </p>
+        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6" data-testid="login-form">
-          <TextInput
-            id="email"
-            name="email"
-            label="Email Address"
-            type="email"
-            placeholder="you@example.com"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
+        <form onSubmit={handleSubmit} className="mt-8 space-y-6" data-testid="login-form">
+          <div className="space-y-2">
+            <Label htmlFor="email">Email Address</Label>
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="admin@aces-platform.org"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+          </div>
 
-          <TextInput
-            id="password"
-            name="password"
-            label="Password"
-            type="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-          />
+          <div className="space-y-2">
+            <Label htmlFor="password">Password</Label>
+            <Input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              required
+            />
+          </div>
 
           {error && (
-            <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700" role="alert">
+            <div className="rounded-md border border-destructive/50 bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert">
               {error}
             </div>
           )}
 
-          <Button type="submit" className="w-full" isLoading={isSubmitting} data-testid="login-submit">
-            Sign In
+          <Button type="submit" className="w-full" disabled={isSubmitting} data-testid="login-submit">
+            {isSubmitting ? 'Signing in…' : 'Sign in'}
           </Button>
         </form>
 
-        {success && (
-          <div
-            className="mt-4 rounded-lg border border-green-200 bg-green-50 p-3 text-center text-sm text-green-700"
-            role="status"
-          >
-            {success}
+        <div className="mt-8 space-y-2 text-center text-sm text-muted-foreground">
+          <p>Need help? Reach out to the platform team.</p>
+          <div className="flex justify-center gap-4">
+            <Link className="font-medium text-primary hover:underline" href="/events/register">
+              Register for an event
+            </Link>
+            <Link className="font-medium text-primary hover:underline" href="/volunteer">
+              Become a volunteer
+            </Link>
           </div>
-        )}
-
-        <div className="mt-6 flex flex-col gap-2 text-center text-sm text-gray-500">
-          <Link className="text-blue-600 hover:text-blue-700" href="/events/register">
-            Register for an event
-          </Link>
-          <Link className="text-blue-600 hover:text-blue-700" href="/volunteer">
-            Become a volunteer
-          </Link>
-          <Link className="text-blue-600 hover:text-blue-700" href="/contact">
-            Contact support
-          </Link>
         </div>
       </div>
     </main>

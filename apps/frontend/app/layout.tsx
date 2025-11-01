@@ -1,5 +1,7 @@
 import './globals.css'
 import type { Metadata } from 'next'
+import { Providers } from './providers'
+import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = {
   title: 'ACES Platform',
@@ -13,7 +15,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={cn('min-h-screen bg-background font-sans antialiased')}>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   )
 }
