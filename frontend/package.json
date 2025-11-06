@@ -1,0 +1,16 @@
+{
+  "name": "frontend",
+  "version": "0.0.1",
+  "description": "Next.js frontend application (placeholder)",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Frontend development server not yet configured'",
+    "build": "echo 'Frontend build not yet configured'",
+    "start": "echo 'Frontend not yet configured'",
+    "lint": "echo 'Frontend linting not yet configured'",
+    "lint:fix": "echo 'Frontend linting not yet configured'",
+    "format": "echo 'Frontend formatting not yet configured'",
+    "format:check": "echo 'Frontend formatting not yet configured'",
+    "type-check": "echo 'Frontend type checking not yet configured'"
+  }
+}
