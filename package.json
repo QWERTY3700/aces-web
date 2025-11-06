@@ -1,0 +1,23 @@
+{
+  "name": "monorepo",
+  "version": "0.0.1",
+  "description": "Monorepo for backend and frontend applications",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm -w backend run dev",
+    "dev:frontend": "npm -w frontend run dev",
+    "lint": "npm -r run lint",
+    "lint:fix": "npm -r run lint:fix",
+    "format": "npm -r run format",
+    "format:check": "npm -r run format:check",
+    "type-check": "npm -r run type-check",
+    "build": "npm -r run build"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
